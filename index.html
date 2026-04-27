@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central PROATI - Rede, Hardware e Suporte</title>
+  <style>
+    :root {
+      --bg: #050b16;
+      --bg2: #0b1d38;
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.13);
+      --text: #f4f8ff;
+      --muted: #a9bbd6;
+      --line: rgba(255,255,255,0.16);
+      --blue: #37a6ff;
+      --cyan: #21e6c1;
+      --green: #2dff88;
+      --yellow: #ffd166;
+      --red: #ff5c7a;
+      --purple: #9d7cff;
+      --shadow: 0 22px 55px rgba(0,0,0,0.35);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(33,230,193,0.22), transparent 34%),
+        radial-gradient(circle at top right, rgba(55,166,255,0.25), transparent 34%),
+        radial-gradient(circle at bottom, rgba(157,124,255,0.16), transparent 35%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .container { width: min(1240px, 100%); margin: auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 38px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.05));
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: rgba(33,230,193,0.12);
+      right: -130px;
+      top: -150px;
+      filter: blur(4px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(33,230,193,0.14);
+      border: 1px solid rgba(33,230,193,0.35);
+      color: #bafff0;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 800px;
+    }
+
+    .terminal-card {
+      border-radius: var(--radius);
+      background: #030a14;
+      border: 1px solid rgba(255,255,255,0.14);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    .terminal-top {
+      display: flex;
+      gap: 7px;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+    .dot:nth-child(2) { background: var(--yellow); }
+    .dot:nth-child(3) { background: var(--green); }
+
+    .terminal-body {
+      padding: 20px;
+      font-family: Consolas, monospace;
+      color: var(--green);
+      line-height: 1.7;
+      min-height: 170px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px;
+      margin: 18px 0 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(5, 11, 22, 0.82);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.20);
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #dff5ff;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      background: rgba(33,230,193,0.18);
+      border-color: rgba(33,230,193,0.35);
+      transform: translateY(-1px);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .search, input, textarea, select {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      outline: none;
+      font-size: 1rem;
+    }
+
+    option { color: #111; background: white; }
+    textarea { min-height: 100px; resize: vertical; }
+
+    .search::placeholder, input::placeholder, textarea::placeholder { color: var(--muted); }
+
+    .btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #03101c;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(33,230,193,0.18);
+      transition: transform 0.2s, filter 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn.secondary { background: linear-gradient(135deg, #9d7cff, #37a6ff); color: #fff; }
+    .btn.danger-btn { background: linear-gradient(135deg, #ff5c7a, #ffd166); color: #16060a; }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    .info-card, .panel {
+      border-radius: var(--radius);
+      padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+
+    .info-card h3, .panel h3 { margin-bottom: 8px; font-size: 1.1rem; }
+
+    .info-card p, .panel p, .panel li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .panel ul, .panel ol { padding-left: 22px; margin-top: 10px; }
+
+    .section { margin: 32px 0; scroll-margin-top: 120px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title h2 { font-size: 1.55rem; }
+
+    .tag {
+      color: #bafff0;
+      border: 1px solid rgba(33,230,193,0.35);
+      background: rgba(33,230,193,0.1);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .commands { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .command-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      overflow: hidden;
+      transition: 0.2s ease;
+    }
+
+    .command-card:hover {
+      transform: translateY(-3px);
+      background: var(--card2);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.20);
+    }
+
+    .command-head { padding: 18px 18px 0; }
+    .command-head h3 { font-size: 1.05rem; margin-bottom: 8px; }
+
+    .command-head p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .codebox {
+      margin: 16px 18px 18px;
+      background: #020711;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      color: #8dffca;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .small-label { color: var(--muted); font-size: 0.82rem; }
+
+    .copy-btn {
+      border: 1px solid rgba(33,230,193,0.35);
+      background: rgba(33,230,193,0.12);
+      color: #bafff0;
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover { background: rgba(33,230,193,0.22); }
+
+    .danger { border-color: rgba(255,92,122,0.35); background: rgba(255,92,122,0.07); }
+
+    .warning-box {
+      margin: 24px 0;
+      border: 1px solid rgba(255,209,102,0.35);
+      background: rgba(255,209,102,0.08);
+      border-radius: 22px;
+      padding: 20px;
+      color: #fff0c7;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      margin: 18px 0;
+      border: 1px solid rgba(45,255,136,0.35);
+      background: rgba(45,255,136,0.08);
+      border-radius: 22px;
+      padding: 20px;
+      color: #d8ffe8;
+      line-height: 1.6;
+    }
+
+    .links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .link-card {
+      text-decoration: none;
+      color: var(--text);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.08);
+      transition: 0.2s;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      background: rgba(33,230,193,0.13);
+      border-color: rgba(33,230,193,0.35);
+    }
+
+    .link-card span { color: var(--muted); font-size: 0.9rem; }
+
+    .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      color: #e9f3ff;
+      line-height: 1.45;
+    }
+
+    .check-item input { width: auto; margin-top: 3px; transform: scale(1.15); }
+
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: stretch; }
+
+    .flow-step {
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--line);
+      min-height: 130px;
+    }
+
+    .flow-step strong { display: block; margin-bottom: 8px; color: #bafff0; }
+
+    .flow-step p {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+
+    .registro-preview {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px dashed rgba(33,230,193,0.42);
+      border-radius: 18px;
+      background: rgba(0,0,0,0.18);
+      color: #e9fff9;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      min-height: 110px;
+    }
+
+    .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .problem-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .problem-card h3 { margin-bottom: 10px; }
+
+    .problem-card p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      margin: 4px 4px 0 0;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(33,230,193,0.12);
+      color: #bafff0;
+      border: 1px solid rgba(33,230,193,0.25);
+      font-size: 0.82rem;
+      font-family: Consolas, monospace;
+    }
+
+    .hardware-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hardware-table th,
+    .hardware-table td {
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .hardware-table th {
+      color: #bafff0;
+      background: rgba(33,230,193,0.10);
+    }
+
+    .hardware-table td {
+      color: var(--muted);
+    }
+
+    .hardware-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 0 12px;
+      font-size: 0.95rem;
+    }
+
+    .hide { display: none !important; }
+
+    @media (max-width: 980px) {
+      body { padding: 14px; }
+      .hero { padding: 24px; }
+      .hero-content { grid-template-columns: 1fr; }
+      .grid, .grid-2, .commands, .links, .checklist, .problem-grid, .form-grid, .flow {
+        grid-template-columns: 1fr;
+      }
+      .toolbar { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .nav { position: static; }
+      .hardware-table { display: block; overflow-x: auto; }
+    }
+
+    @media print {
+      body { background: white; color: black; padding: 0; }
+      .container { width: 100%; }
+      .hero, .info-card, .command-card, .warning-box, .success-box, .panel, .problem-card, .flow-step {
+        box-shadow: none;
+        background: white;
+        color: black;
+        border: 1px solid #ddd;
+      }
+      .terminal-card, .toolbar, .copy-row, .btn, .nav { display: none !important; }
+      .hero p, .info-card p, .panel p, .panel li, .command-head p, .footer, .problem-card p, .flow-step p, .hardware-table td {
+        color: #333;
+      }
+      pre { color: black; background: #f4f4f4; }
+      .section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <div>
+          <div class="badge">⚡ PROATI • Rede • Hardware • Suporte Escolar</div>
+          <h1>Central PROATI de Comandos e Atendimento</h1>
+          <p>
+            Página rápida para PROATI novos e equipe de suporte: comandos de rede, IP, DNS,
+            diagnóstico de hardware, checklist, links úteis, fluxo de atendimento e formulário simples
+            para registrar ocorrências técnicas.
+          </p>
+        </div>
+
+        <div class="terminal-card">
+          <div class="terminal-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="terminal-body">
+            C:\> ipconfig /all<br>
+            C:\> ping 8.8.8.8<br>
+            C:\> devmgmt.msc<br>
+            C:\> mdsched<br>
+            C:\> powercfg /batteryreport
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <a href="#guia">Guia PROATI</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#formatacao">Formatação</a>
+      <a href="#pendrive">Pendrive bootável</a>
+      <a href="#bootformatacao">Boot formatação</a>
+      <a href="#problemas">Diagnóstico</a>
+      <a href="#formulario">Registro</a>
+      <a href="#links">Links úteis</a>
+      <a href="#comandos">Comandos CMD</a>
+      <a href="#extras">Extras Windows</a>
+    </nav>
+
+    <section class="toolbar">
+      <input class="search" id="searchInput" type="text" placeholder="Pesquisar: IP, DNS, impressora, bateria, memória, HD, notebook, reset..." />
+      <button class="btn" onclick="window.print()">🖨️ Imprimir</button>
+      <button class="btn" onclick="copyAll()">📋 Copiar todos os comandos</button>
+    </section>
+
+    <section class="grid">
+      <div class="info-card">
+        <h3>📡 Diagnóstico de rede</h3>
+        <p>Descubra IP, gateway, DNS, MAC, nome do computador e teste conexão com internet.</p>
+      </div>
+      <div class="info-card">
+        <h3>🖥️ Diagnóstico de hardware</h3>
+        <p>Identifique sintomas de bateria, memória, disco, teclado, tela, áudio e placa de rede.</p>
+      </div>
+      <div class="info-card">
+        <h3>🧰 Atendimento PROATI</h3>
+        <p>Checklist, fluxo de atendimento e registro simples para organizar os chamados da escola.</p>
+      </div>
+    </section>
+
+    <section class="section" id="guia">
+      <div class="section-title">
+        <h2>Guia rápido para PROATI novo</h2>
+        <span class="tag">Primeiro atendimento</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>✅ Regras básicas de atendimento</h3>
+          <ol>
+            <li>Anote sempre sala/local, equipamento e problema informado.</li>
+            <li>Confira patrimônio, número de série ou identificação do notebook.</li>
+            <li>Faça testes simples antes de abrir chamado.</li>
+            <li>Nunca formate equipamento sem autorização da gestão.</li>
+            <li>Não abra fonte, carregador ou equipamento energizado.</li>
+            <li>Problema físico ou que não resolveu deve ser registrado e encaminhado.</li>
+            <li>Depois da solução, anote o que foi feito.</li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>🧭 Ordem recomendada</h3>
+          <ol>
+            <li>Ouvir o problema relatado.</li>
+            <li>Verificar energia, cabo, Wi-Fi e login.</li>
+            <li>Testar internet, IP, DNS, sistema ou hardware.</li>
+            <li>Resolver se for simples e autorizado.</li>
+            <li>Registrar atendimento.</li>
+            <li>Abrir chamado se necessário.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Fluxo de atendimento PROATI</h2>
+        <span class="tag">Passo a passo</span>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <strong>1. Receber</strong>
+          <p>Entenda o problema e confirme onde está acontecendo.</p>
+        </div>
+        <div class="flow-step">
+          <strong>2. Identificar</strong>
+          <p>Anote sala, equipamento, patrimônio, usuário e sintomas.</p>
+        </div>
+        <div class="flow-step">
+          <strong>3. Testar</strong>
+          <p>Use comandos de rede, verifique energia, tela, teclado, bateria e sistema.</p>
+        </div>
+        <div class="flow-step">
+          <strong>4. Resolver</strong>
+          <p>Faça a correção simples ou aplique procedimento autorizado.</p>
+        </div>
+        <div class="flow-step">
+          <strong>5. Registrar</strong>
+          <p>Guarde a solução aplicada e encaminhe chamado se não resolver.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="section-title">
+        <h2>Checklist de atendimento</h2>
+        <span class="tag">Marcação rápida</span>
+      </div>
+
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox"> Verificar se o cabo de rede está conectado.</label>
+        <label class="check-item"><input type="checkbox"> Verificar se o Wi-Fi está ativado.</label>
+        <label class="check-item"><input type="checkbox"> Conferir IP da máquina com ipconfig.</label>
+        <label class="check-item"><input type="checkbox"> Testar ping no gateway/roteador.</label>
+        <label class="check-item"><input type="checkbox"> Testar ping no 8.8.8.8 e google.com.</label>
+        <label class="check-item"><input type="checkbox"> Limpar DNS com ipconfig /flushdns.</label>
+        <label class="check-item"><input type="checkbox"> Conferir carregador, tomada e LED de energia.</label>
+        <label class="check-item"><input type="checkbox"> Verificar tela, teclado, touchpad, USB e áudio.</label>
+        <label class="check-item"><input type="checkbox"> Verificar Gerenciador de Dispositivos.</label>
+        <label class="check-item"><input type="checkbox"> Registrar patrimônio ou número de série.</label>
+        <label class="check-item"><input type="checkbox"> Anotar sala/local e solução aplicada.</label>
+        <label class="check-item"><input type="checkbox"> Abrir chamado se não foi possível resolver.</label>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="section-title">
+        <h2>Diagnóstico de hardware</h2>
+        <span class="tag">Sintomas e testes</span>
+      </div>
+
+      <div class="warning-box">
+        <strong>Cuidados importantes:</strong> não abra carregador, fonte ou equipamento energizado. Se houver cheiro de queimado,
+        aquecimento anormal, estalo, tela quebrada, líquido derramado ou dano físico, registre e encaminhe para suporte responsável.
+      </div>
+
+      <table class="hardware-table">
+        <thead>
+          <tr>
+            <th>Problema percebido</th>
+            <th>O que verificar</th>
+            <th>Ação recomendada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Notebook não liga</td>
+            <td>Tomada, carregador, LED, botão power, bateria e cabo de energia.</td>
+            <td>Testar outra tomada/carregador compatível, registrar patrimônio e abrir chamado se continuar.</td>
+          </tr>
+          <tr>
+            <td>Desliga sozinho ou esquenta muito</td>
+            <td>Ventoinha, saída de ar bloqueada, poeira, uso em superfície inadequada e programas pesados.</td>
+            <td>Desligar, deixar resfriar, não tampar ventilação e encaminhar se persistir.</td>
+          </tr>
+          <tr>
+            <td>Tela sem imagem</td>
+            <td>Brilho, cabo HDMI/VGA, monitor externo, tecla de projeção e sinais de trinca.</td>
+            <td>Testar monitor externo. Se houver imagem externa, pode ser tela/cabo flat.</td>
+          </tr>
+          <tr>
+            <td>Teclado falhando</td>
+            <td>Teclas travadas, sujeira, idioma/layout, teclado externo USB e driver.</td>
+            <td>Testar teclado externo, verificar layout ABNT2 e registrar se for defeito físico.</td>
+          </tr>
+          <tr>
+            <td>Touchpad/mouse não funciona</td>
+            <td>Atalho de ativação do touchpad, mouse USB, driver e Gerenciador de Dispositivos.</td>
+            <td>Testar mouse USB e verificar se há dispositivo com alerta amarelo.</td>
+          </tr>
+          <tr>
+            <td>Internet não aparece</td>
+            <td>Placa de rede, Wi-Fi desligado, driver, modo avião e adaptador desativado.</td>
+            <td>Abrir ncpa.cpl e devmgmt.msc para verificar adaptador.</td>
+          </tr>
+          <tr>
+            <td>HD/SSD lento ou com erro</td>
+            <td>Demora extrema, travamentos, mensagens de erro e uso de disco em 100%.</td>
+            <td>Verificar saúde do disco e registrar backup/encaminhamento se houver falha.</td>
+          </tr>
+          <tr>
+            <td>Áudio não sai</td>
+            <td>Volume, dispositivo de saída, fone conectado, driver e serviço de áudio.</td>
+            <td>Testar fone/caixa, conferir saída padrão e reiniciar serviço se necessário.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Comandos de hardware e identificação</h2>
+        <span class="tag">Windows</span>
+      </div>
+
+      <div class="commands">
+        <article class="command-card" data-keywords="serial patrimonio numero serie bios notebook">
+          <div class="command-head">
+            <h3>Ver número de série do equipamento</h3>
+            <p>Ajuda a registrar notebook, desktop ou equipamento no atendimento.</p>
+          </div>
+          <div class="codebox">
+            <pre>wmic bios get serialnumber</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="modelo fabricante computador notebook wmic">
+          <div class="command-head">
+            <h3>Ver modelo e fabricante</h3>
+            <p>Mostra fabricante, modelo e nome do computador.</p>
+          </div>
+          <div class="codebox">
+            <pre>wmic computersystem get model,name,manufacturer</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="gerenciador dispositivos driver hardware alerta amarelo">
+          <div class="command-head">
+            <h3>Abrir Gerenciador de Dispositivos</h3>
+            <p>Verifica drivers, placa de rede, áudio, vídeo, teclado, USB e alertas amarelos.</p>
+          </div>
+          <div class="codebox">
+            <pre>devmgmt.msc</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="informações sistema hardware memoria placa windows">
+          <div class="command-head">
+            <h3>Abrir informações do sistema</h3>
+            <p>Mostra informações completas do Windows e do hardware.</p>
+          </div>
+          <div class="codebox">
+            <pre>msinfo32</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="memoria ram teste diagnostico mdsched">
+          <div class="command-head">
+            <h3>Teste de memória RAM</h3>
+            <p>Abre o Diagnóstico de Memória do Windows. Pode exigir reinicialização.</p>
+          </div>
+          <div class="codebox">
+            <pre>mdsched</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="bateria notebook relatório batteryreport energia">
+          <div class="command-head">
+            <h3>Gerar relatório da bateria</h3>
+            <p>Cria relatório de bateria do notebook. Abra o arquivo indicado após executar.</p>
+          </div>
+          <div class="codebox">
+            <pre>powercfg /batteryreport</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="disco hd ssd saúde status wmic">
+          <div class="command-head">
+            <h3>Ver status do HD/SSD</h3>
+            <p>Consulta básica de status do disco. Se aparecer erro, encaminhe para suporte.</p>
+          </div>
+          <div class="codebox">
+            <pre>wmic diskdrive get status,model,size</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="chkdsk disco erro arquivo hd ssd">
+          <div class="command-head">
+            <h3>Verificar disco</h3>
+            <p>Verifica erros no disco. Para corrigir, use somente com autorização.</p>
+          </div>
+          <div class="codebox">
+            <pre>chkdsk C:</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="dxdiag video audio directx placa tela">
+          <div class="command-head">
+            <h3>Diagnóstico de vídeo e áudio</h3>
+            <p>Abre ferramenta DirectX para conferir vídeo, áudio e drivers.</p>
+          </div>
+          <div class="codebox">
+            <pre>dxdiag</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="confiabilidade erros travamentos historico windows">
+          <div class="command-head">
+            <h3>Histórico de confiabilidade</h3>
+            <p>Mostra travamentos, erros de sistema e falhas de aplicativos.</p>
+          </div>
+          <div class="codebox">
+            <pre>perfmon /rel</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section" id="formatacao">
+      <div class="section-title">
+        <h2>Formatação e recuperação pelo Prompt</h2>
+        <span class="tag">Cuidado: apaga dados</span>
+      </div>
+
+      <div class="warning-box">
+        <strong>Atenção PROATI:</strong> formatação pode apagar arquivos, programas e configurações.
+        Use somente com autorização da gestão/responsável, depois de fazer backup e confirmar o disco correto.
+        Antes de formatar, tente os comandos de reparo do Windows abaixo.
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>✅ Antes de formatar</h3>
+          <ol>
+            <li>Confirmar autorização da gestão ou responsável.</li>
+            <li>Fazer backup dos arquivos importantes.</li>
+            <li>Anotar patrimônio, número de série e modelo.</li>
+            <li>Verificar se há chave/licença e conta institucional.</li>
+            <li>Separar drivers, rede, Wi-Fi, impressoras e programas necessários.</li>
+            <li>Confirmar se o equipamento é da escola e se pode ser reinstalado.</li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>🚫 Não formatar quando</h3>
+          <ol>
+            <li>O equipamento tiver arquivos importantes sem backup.</li>
+            <li>Não houver autorização.</li>
+            <li>O problema for apenas DNS, IP, driver ou lentidão simples.</li>
+            <li>Houver suspeita de defeito físico em HD/SSD, placa, tela ou fonte.</li>
+            <li>Você não tiver certeza de qual disco será apagado.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <strong>Ordem recomendada:</strong> primeiro tente reparo do sistema, depois restauração do Windows,
+        e só por último formatação completa pelo pendrive/instalador.
+      </div>
+
+      <div class="commands">
+        <article class="command-card" data-keywords="reparo windows sfc arquivos sistema formatacao antes">
+          <div class="command-head">
+            <h3>Reparar arquivos do Windows</h3>
+            <p>Use antes de formatar. Verifica e tenta corrigir arquivos corrompidos do sistema.</p>
+          </div>
+          <div class="codebox">
+            <pre>sfc /scannow</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="dism reparar imagem windows saude sistema">
+          <div class="command-head">
+            <h3>Reparar imagem do Windows</h3>
+            <p>Ajuda a corrigir a imagem do sistema quando o Windows está com falhas.</p>
+          </div>
+          <div class="codebox">
+            <pre>DISM /Online /Cleanup-Image /RestoreHealth</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="verificar disco chkdsk reparo hd ssd">
+          <div class="command-head">
+            <h3>Verificar e corrigir disco</h3>
+            <p>Pode pedir reinicialização. Use com cuidado e registre se houver muitos erros.</p>
+          </div>
+          <div class="codebox">
+            <pre>chkdsk C: /f /r</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="modo recuperacao windows avançado boot formatar restaurar">
+          <div class="command-head">
+            <h3>Entrar no modo de recuperação</h3>
+            <p>Reinicia o computador nas opções avançadas de recuperação do Windows.</p>
+          </div>
+          <div class="codebox">
+            <pre>shutdown /r /o /f /t 0</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="restaurar pc reset windows factoryreset formatar manter arquivos remover tudo">
+          <div class="command-head">
+            <h3>Abrir restauração do Windows</h3>
+            <p>Abre a tela para restaurar o PC, com opção de manter arquivos ou remover tudo.</p>
+          </div>
+          <div class="codebox">
+            <pre>systemreset -factoryreset</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="reagentc recovery recuperação windows status winre">
+          <div class="command-head">
+            <h3>Verificar ambiente de recuperação</h3>
+            <p>Mostra se o Windows Recovery está ativo no equipamento.</p>
+          </div>
+          <div class="codebox">
+            <pre>reagentc /info</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card danger" data-keywords="diskpart formatar pendrive instalação windows apagar disco clean gpt">
+          <div class="command-head">
+            <h3>Preparar disco para instalação limpa</h3>
+            <p><strong>PERIGO:</strong> apaga o disco selecionado. Confirme o número do disco antes de executar.</p>
+          </div>
+          <div class="codebox">
+            <pre>diskpart
+list disk
+select disk 0
+clean
+convert gpt
+create partition primary
+format fs=ntfs quick
+assign
+exit</pre>
+            <div class="copy-row"><span class="small-label">Destrutivo - usar só autorizado</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card danger" data-keywords="formatar unidade partição ntfs quick format">
+          <div class="command-head">
+            <h3>Formatar uma unidade específica</h3>
+            <p><strong>PERIGO:</strong> apaga os dados da unidade informada. Troque D: pela letra correta.</p>
+          </div>
+          <div class="codebox">
+            <pre>format D: /fs:ntfs /q</pre>
+            <div class="copy-row"><span class="small-label">Destrutivo - conferir letra</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="criar usb pendrive bootavel windows media creation rufus aviso">
+          <div class="command-head">
+            <h3>Observação sobre pendrive bootável</h3>
+            <p>Para instalar Windows, normalmente use pendrive bootável criado por ferramenta oficial ou Rufus. Depois dê boot pelo pendrive e siga a instalação.</p>
+          </div>
+          <div class="codebox">
+            <pre>Antes da instalação:
+1. Fazer backup
+2. Separar drivers
+3. Confirmar patrimônio
+4. Confirmar autorização
+5. Confirmar disco correto na tela de instalação</pre>
+            <div class="copy-row"><span class="small-label">Checklist</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="pos formatacao checklist drivers windows update rede impressora">
+          <div class="command-head">
+            <h3>Depois da formatação</h3>
+            <p>Checklist rápido para deixar a máquina pronta novamente.</p>
+          </div>
+          <div class="codebox">
+            <pre>1. Instalar drivers de rede, vídeo e áudio
+2. Rodar Windows Update
+3. Configurar Wi-Fi ou cabo
+4. Testar internet
+5. Instalar navegador e programas necessários
+6. Configurar impressora, se necessário
+7. Conferir data, hora e usuário
+8. Registrar atendimento concluído</pre>
+            <div class="copy-row"><span class="small-label">Checklist pós-formatação</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="pendrive">
+      <div class="section-title">
+        <h2>Pendrive bootável para instalação do Windows</h2>
+        <span class="tag">Download oficial</span>
+      </div>
+
+      <div class="warning-box">
+        <strong>Atenção:</strong> para criar um pendrive bootável, use um pendrive vazio de pelo menos 8 GB.
+        O processo apaga todos os arquivos do pendrive. Baixe Windows e ferramentas apenas de fontes oficiais.
+      </div>
+
+      <div class="links">
+        <a class="link-card" href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank">
+          <strong>Baixar Windows 11</strong>
+          <span>Página oficial da Microsoft para criar mídia USB ou baixar ISO.</span>
+        </a>
+
+        <a class="link-card" href="https://www.microsoft.com/pt-br/software-download/windows10" target="_blank">
+          <strong>Baixar Windows 10</strong>
+          <span>Página oficial da Microsoft para equipamentos que ainda usam Windows 10.</span>
+        </a>
+
+        <a class="link-card" href="https://support.microsoft.com/pt-br/windows/criar-m%C3%ADdia-de-instala%C3%A7%C3%A3o-para-o-windows-99a58364-8c02-206f-aa6f-40c3b507420d" target="_blank">
+          <strong>Manual Microsoft</strong>
+          <span>Passo a passo oficial para criar mídia de instalação do Windows.</span>
+        </a>
+
+        <a class="link-card" href="https://rufus.ie/pt_BR/" target="_blank">
+          <strong>Baixar Rufus</strong>
+          <span>Ferramenta para criar pendrive bootável usando arquivo ISO.</span>
+        </a>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="panel">
+          <h3>Opção 1: Ferramenta oficial da Microsoft</h3>
+          <ol>
+            <li>Acesse o botão “Baixar Windows 11” ou “Baixar Windows 10”.</li>
+            <li>Baixe a ferramenta de criação de mídia.</li>
+            <li>Execute como administrador.</li>
+            <li>Escolha “Criar mídia de instalação”.</li>
+            <li>Escolha “Unidade flash USB”.</li>
+            <li>Selecione o pendrive correto.</li>
+            <li>Aguarde a ferramenta baixar e preparar o pendrive.</li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>Opção 2: Rufus com ISO</h3>
+          <ol>
+            <li>Baixe a ISO oficial do Windows.</li>
+            <li>Abra o Rufus.</li>
+            <li>Selecione o pendrive correto.</li>
+            <li>Selecione a ISO do Windows.</li>
+            <li>Use GPT/UEFI para computadores mais novos.</li>
+            <li>Clique em Iniciar.</li>
+            <li>Confirme que o pendrive será apagado.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <strong>Dica PROATI:</strong> para equipamentos mais novos, normalmente use UEFI/GPT. Para equipamentos muito antigos,
+        pode ser necessário Legacy/MBR. Sempre confira o setup/BIOS antes.
+      </div>
+
+      <div class="commands">
+        <article class="command-card" data-keywords="pendrive bootavel windows download microsoft rufus iso usb">
+          <div class="command-head">
+            <h3>Checklist antes de criar o pendrive</h3>
+            <p>Use para evitar apagar o dispositivo errado ou criar mídia incompleta.</p>
+          </div>
+          <div class="codebox">
+            <pre>1. Usar pendrive vazio com pelo menos 8 GB
+2. Confirmar que não há arquivos importantes no pendrive
+3. Baixar Windows pelo site oficial da Microsoft
+4. Usar ferramenta oficial da Microsoft ou Rufus oficial
+5. Confirmar se o computador usa UEFI/GPT ou Legacy/MBR
+6. Testar o boot do pendrive antes de usar em vários computadores
+7. Identificar o pendrive com etiqueta: WINDOWS 11 / WINDOWS 10 / DATA</pre>
+            <div class="copy-row"><span class="small-label">Checklist</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card danger" data-keywords="preparar pendrive diskpart formatar usb fat32 bootavel">
+          <div class="command-head">
+            <h3>Limpar e preparar pendrive pelo Diskpart</h3>
+            <p><strong>PERIGO:</strong> apaga o pendrive selecionado. Troque X pelo número correto do pendrive.</p>
+          </div>
+          <div class="codebox">
+            <pre>diskpart
+list disk
+select disk X
+clean
+create partition primary
+format fs=fat32 quick
+assign
+exit</pre>
+            <div class="copy-row"><span class="small-label">Destrutivo - conferir disco</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="abrir gerenciamento disco partição pendrive usb">
+          <div class="command-head">
+            <h3>Abrir gerenciamento de disco</h3>
+            <p>Ajuda a identificar qual é o pendrive antes de formatar ou preparar.</p>
+          </div>
+          <div class="codebox">
+            <pre>diskmgmt.msc</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="boot menu bios tecla dell hp lenovo positivo acer asus">
+          <div class="command-head">
+            <h3>Teclas comuns para dar boot pelo pendrive</h3>
+            <p>Pressione logo ao ligar o computador. Pode variar por marca/modelo.</p>
+          </div>
+          <div class="codebox">
+            <pre>F12  = muito comum para Boot Menu
+F9   = comum em HP
+F10  = comum para BIOS/Setup em HP
+F11  = comum em alguns desktops/notebooks
+ESC  = comum em alguns equipamentos
+DEL  = comum para entrar no Setup/BIOS</pre>
+            <div class="copy-row"><span class="small-label">Referência rápida</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="pos criar pendrive testar boot windows instalação">
+          <div class="command-head">
+            <h3>Depois de criar o pendrive</h3>
+            <p>Checklist para deixar o pendrive pronto para uso no suporte.</p>
+          </div>
+          <div class="codebox">
+            <pre>1. Reiniciar computador de teste
+2. Abrir Boot Menu
+3. Selecionar o pendrive
+4. Confirmar que aparece a tela de instalação do Windows
+5. Cancelar a instalação se for apenas teste
+6. Guardar o pendrive identificado e protegido</pre>
+            <div class="copy-row"><span class="small-label">Checklist teste</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card danger" data-keywords="aviso pendrive bootavel apagar dados autorização">
+          <div class="command-head">
+            <h3>Aviso para fixar no laboratório</h3>
+            <p>Mensagem curta para evitar uso indevido do pendrive de instalação.</p>
+          </div>
+          <div class="codebox">
+            <pre>ATENÇÃO:
+Este pendrive é usado para instalação/recuperação do Windows.
+Não use para salvar arquivos pessoais.
+Não execute formatação sem autorização.
+Antes de instalar, fazer backup e confirmar o equipamento correto.</pre>
+            <div class="copy-row"><span class="small-label">Aviso</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="bootformatacao">
+      <div class="section-title">
+        <h2>Código para iniciar boot de formatação</h2>
+        <span class="tag">Não apaga sozinho</span>
+      </div>
+
+      <div class="warning-box">
+        <strong>Importante:</strong> não existe um código seguro e universal que escolha automaticamente o pendrive
+        e formate a máquina. O correto é usar o comando para reiniciar em Recuperação ou BIOS/UEFI,
+        depois selecionar o pendrive manualmente no Boot Menu.
+      </div>
+
+      <div class="commands">
+        <article class="command-card" data-keywords="boot formatacao recuperação opções avançadas windows prompt">
+          <div class="command-head">
+            <h3>Reiniciar nas opções avançadas</h3>
+            <p>Abre o ambiente de recuperação do Windows. Depois escolha: Usar um dispositivo / Pendrive USB.</p>
+          </div>
+          <div class="codebox">
+            <pre>shutdown /r /o /f /t 0</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="boot bios uefi firmware pendrive formatar">
+          <div class="command-head">
+            <h3>Reiniciar direto na BIOS/UEFI</h3>
+            <p>Leva o computador para a tela de firmware. Depois coloque o pendrive como primeira opção de boot.</p>
+          </div>
+          <div class="codebox">
+            <pre>shutdown /r /fw /f /t 0</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="reagentc boottore windows re recovery recuperação boot">
+          <div class="command-head">
+            <h3>Forçar próximo boot no Windows RE</h3>
+            <p>Agenda a próxima inicialização diretamente no ambiente de recuperação do Windows.</p>
+          </div>
+          <div class="codebox">
+            <pre>reagentc /boottore
+shutdown /r /t 0</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="cancelar desligamento reinicio shutdown abortar">
+          <div class="command-head">
+            <h3>Cancelar reinício programado</h3>
+            <p>Use rapidamente caso tenha executado um shutdown com tempo e queira cancelar.</p>
+          </div>
+          <div class="codebox">
+            <pre>shutdown /a</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card danger" data-keywords="bat boot formatacao menu proati recuperação bios uefi pendrive">
+          <div class="command-head">
+            <h3>Arquivo .BAT: Menu de boot para formatação</h3>
+            <p>Salve como <strong>boot_formatacao_proati.bat</strong> e execute como administrador. Ele não formata sozinho.</p>
+          </div>
+          <div class="codebox">
+            <pre>@echo off
+title PROATI - Boot para Formatacao
+color 0E
+
+echo ==========================================
+echo     PROATI - BOOT PARA FORMATACAO
+echo ==========================================
+echo.
+echo ATENCAO:
+echo - Confirme autorizacao da gestao.
+echo - Faca backup antes de instalar/formatar.
+echo - Conecte o pendrive bootavel antes de continuar.
+echo - Este menu NAO formata sozinho.
+echo.
+
+choice /c SN /m "Tem autorizacao e backup confirmado?"
+if errorlevel 2 (
+    echo Operacao cancelada.
+    pause
+    exit
+)
+
+cls
+echo Escolha uma opcao:
+echo.
+echo [1] Reiniciar nas opcoes avancadas do Windows
+echo [2] Reiniciar direto na BIOS/UEFI
+echo [3] Agendar proximo boot no Windows Recovery
+echo [4] Cancelar
+echo.
+
+set /p opcao=Digite a opcao desejada: 
+
+if "%opcao%"=="1" (
+    echo Reiniciando nas opcoes avancadas...
+    shutdown /r /o /f /t 0
+)
+
+if "%opcao%"=="2" (
+    echo Reiniciando na BIOS/UEFI...
+    shutdown /r /fw /f /t 0
+)
+
+if "%opcao%"=="3" (
+    echo Agendando boot no Windows Recovery...
+    reagentc /boottore
+    shutdown /r /t 0
+)
+
+if "%opcao%"=="4" (
+    echo Operacao cancelada.
+    pause
+    exit
+)
+
+echo Opcao invalida.
+pause</pre>
+            <div class="copy-row"><span class="small-label">BAT seguro</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="orientação usar pendrive boot instalação windows formatar">
+          <div class="command-head">
+            <h3>Depois que reiniciar</h3>
+            <p>Passo a passo para usar o pendrive sem se perder no boot.</p>
+          </div>
+          <div class="codebox">
+            <pre>1. Conectar o pendrive bootável
+2. Executar o BAT como administrador
+3. Escolher BIOS/UEFI ou Opções Avançadas
+4. Selecionar o pendrive USB no Boot Menu
+5. Aguardar abrir a instalação do Windows
+6. Confirmar o disco correto antes de apagar partições
+7. Instalar Windows somente com autorização</pre>
+            <div class="copy-row"><span class="small-label">Orientação</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section" id="problemas">
+      <div class="section-title">
+        <h2>Diagnóstico por problema</h2>
+        <span class="tag">O que verificar</span>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h3>🌐 Sem internet</h3>
+          <p><strong>Verificar:</strong> cabo, Wi-Fi, IP, gateway, DNS, roteador e adaptador de rede.</p>
+          <span class="pill">ipconfig</span>
+          <span class="pill">ping 8.8.8.8</span>
+          <span class="pill">ping google.com</span>
+          <span class="pill">ncpa.cpl</span>
+        </div>
+
+        <div class="problem-card">
+          <h3>🖨️ Impressora não imprime</h3>
+          <p><strong>Verificar:</strong> energia, cabo/rede, fila de impressão, driver e IP da impressora.</p>
+          <span class="pill">control printers</span>
+          <span class="pill">services.msc</span>
+          <span class="pill">ping IP_DA_IMPRESSORA</span>
+        </div>
+
+        <div class="problem-card">
+          <h3>💻 Notebook não liga</h3>
+          <p><strong>Verificar:</strong> carregador, tomada, bateria, LED, botão power e fonte.</p>
+          <span class="pill">Registrar patrimônio</span>
+          <span class="pill">Verificar carregador</span>
+          <span class="pill">Encaminhar chamado</span>
+        </div>
+
+        <div class="problem-card">
+          <h3>🐢 Computador lento</h3>
+          <p><strong>Verificar:</strong> disco em 100%, memória, programas iniciando, armazenamento cheio e malware.</p>
+          <span class="pill">taskmgr</span>
+          <span class="pill">resmon</span>
+          <span class="pill">cleanmgr</span>
+          <span class="pill">perfmon /rel</span>
+        </div>
+
+        <div class="problem-card">
+          <h3>🔋 Bateria descarregando rápido</h3>
+          <p><strong>Verificar:</strong> saúde da bateria, carregador, modo de energia e tempo de uso.</p>
+          <span class="pill">powercfg /batteryreport</span>
+          <span class="pill">powercfg.cpl</span>
+        </div>
+
+        <div class="problem-card">
+          <h3>🧩 Driver com problema</h3>
+          <p><strong>Verificar:</strong> alerta amarelo no Gerenciador de Dispositivos, placa de rede, áudio e vídeo.</p>
+          <span class="pill">devmgmt.msc</span>
+          <span class="pill">msinfo32</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formulario">
+      <div class="section-title">
+        <h2>Registro rápido de atendimento</h2>
+        <span class="tag">Imprimir ou copiar</span>
+      </div>
+
+      <div class="panel">
+        <div class="form-grid">
+          <div>
+            <label>Nome do PROATI</label>
+            <input id="proati" placeholder="Ex: Renato" />
+          </div>
+          <div>
+            <label>Data</label>
+            <input id="data" type="date" />
+          </div>
+          <div>
+            <label>Sala/local</label>
+            <input id="local" placeholder="Ex: Sala 8, laboratório, secretaria..." />
+          </div>
+          <div>
+            <label>Equipamento</label>
+            <input id="equipamento" placeholder="Ex: notebook, desktop, impressora..." />
+          </div>
+          <div>
+            <label>Patrimônio ou série</label>
+            <input id="patrimonio" placeholder="Ex: patrimônio, NS, etiqueta..." />
+          </div>
+          <div>
+            <label>Tipo de problema</label>
+            <select id="tipo">
+              <option>Rede / Internet</option>
+              <option>Hardware</option>
+              <option>Impressora</option>
+              <option>Sistema / Login</option>
+              <option>Manutenção preventiva</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Problema informado</label>
+            <textarea id="problema" placeholder="Descreva o problema relatado pelo usuário..."></textarea>
+          </div>
+          <div class="full">
+            <label>Solução aplicada</label>
+            <textarea id="solucao" placeholder="Descreva testes feitos, comandos usados e solução..."></textarea>
+          </div>
+          <div>
+            <label>Precisa abrir chamado?</label>
+            <select id="chamado">
+              <option>Não</option>
+              <option>Sim</option>
+              <option>Já foi aberto</option>
+            </select>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="status">
+              <option>Resolvido</option>
+              <option>Pendente</option>
+              <option>Encaminhado</option>
+              <option>Aguardando peça/suporte</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="gerarRegistro()">Gerar registro</button>
+          <button class="btn secondary" onclick="copiarRegistro()">Copiar registro</button>
+          <button class="btn danger-btn" onclick="limparFormulario()">Limpar</button>
+        </div>
+
+        <div id="registroPreview" class="registro-preview">Preencha o formulário e clique em “Gerar registro”.</div>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <div class="section-title">
+        <h2>Links úteis para PROATI</h2>
+        <span class="tag">Acesso rápido</span>
+      </div>
+
+      <div class="links">
+        <a class="link-card" href="https://portal.ciee.org.br/" target="_blank">
+          <strong>Portal CIEE</strong>
+          <span>Estagiários, acessos e informações.</span>
+        </a>
+        <a class="link-card" href="https://sed.educacao.sp.gov.br/" target="_blank">
+          <strong>SED</strong>
+          <span>Secretaria Escolar Digital.</span>
+        </a>
+        <a class="link-card" href="https://cmspweb.ip.tv/" target="_blank">
+          <strong>CMSP</strong>
+          <span>Centro de Mídias SP.</span>
+        </a>
+        <a class="link-card" href="https://www.educacao.sp.gov.br/" target="_blank">
+          <strong>Educação SP</strong>
+          <span>Portal da Secretaria da Educação.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="comandos">
+      <div class="section-title">
+        <h2>Comandos de rede</h2>
+        <span class="tag">CMD</span>
+      </div>
+
+      <div class="commands">
+        <article class="command-card" data-keywords="ipconfig ip endereço gateway mascara rede">
+          <div class="command-head">
+            <h3>Ver IP básico</h3>
+            <p>Mostra IP, máscara, gateway e informações principais da conexão.</p>
+          </div>
+          <div class="codebox">
+            <pre>ipconfig</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="ipconfig all completo mac dns dhcp placa rede">
+          <div class="command-head">
+            <h3>Ver informações completas</h3>
+            <p>Mostra IP, MAC, DNS, DHCP, placa de rede e detalhes completos.</p>
+          </div>
+          <div class="codebox">
+            <pre>ipconfig /all</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="hostname nome computador máquina pc">
+          <div class="command-head">
+            <h3>Ver nome do computador</h3>
+            <p>Útil para identificar a máquina na rede ou no suporte técnico.</p>
+          </div>
+          <div class="codebox">
+            <pre>hostname</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="getmac mac endereço físico placa rede">
+          <div class="command-head">
+            <h3>Ver endereço MAC</h3>
+            <p>Mostra o endereço físico da placa de rede.</p>
+          </div>
+          <div class="codebox">
+            <pre>getmac</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="release renew ip dhcp renovar rede">
+          <div class="command-head">
+            <h3>Liberar e renovar IP</h3>
+            <p>Solta o IP atual e solicita um novo IP ao roteador ou DHCP.</p>
+          </div>
+          <div class="codebox">
+            <pre>ipconfig /release
+ipconfig /renew</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="flushdns limpar dns cache sites não abre internet">
+          <div class="command-head">
+            <h3>Limpar cache DNS</h3>
+            <p>Ajuda quando sites não abrem ou ocorre erro de DNS.</p>
+          </div>
+          <div class="codebox">
+            <pre>ipconfig /flushdns</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="ping google internet conexão teste site">
+          <div class="command-head">
+            <h3>Testar internet pelo domínio</h3>
+            <p>Verifica se a internet e o DNS estão funcionando.</p>
+          </div>
+          <div class="codebox">
+            <pre>ping google.com</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="ping 8.8.8.8 google dns conexão internet">
+          <div class="command-head">
+            <h3>Testar internet pelo IP</h3>
+            <p>Se funcionar e o domínio falhar, pode ser problema de DNS.</p>
+          </div>
+          <div class="codebox">
+            <pre>ping 8.8.8.8</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="nslookup dns domínio ip site resolver nome">
+          <div class="command-head">
+            <h3>Consultar DNS de um site</h3>
+            <p>Mostra o IP relacionado ao domínio consultado.</p>
+          </div>
+          <div class="codebox">
+            <pre>nslookup google.com</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="tracert rota caminho conexão internet site">
+          <div class="command-head">
+            <h3>Ver caminho até o site</h3>
+            <p>Mostra por onde a conexão passa até chegar ao destino.</p>
+          </div>
+          <div class="codebox">
+            <pre>tracert google.com</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="arp dispositivos rede local ip mac roteador impressora notebook">
+          <div class="command-head">
+            <h3>Ver dispositivos na rede local</h3>
+            <p>Mostra IPs e MACs detectados na rede local.</p>
+          </div>
+          <div class="codebox">
+            <pre>arp -a</pre>
+            <div class="copy-row"><span class="small-label">CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card danger" data-keywords="reset winsock tcp ip corrigir rede administrador">
+          <div class="command-head">
+            <h3>Reset geral de rede</h3>
+            <p>Use como administrador. Reinicie o computador depois.</p>
+          </div>
+          <div class="codebox">
+            <pre>ipconfig /flushdns
+ipconfig /release
+ipconfig /renew
+netsh winsock reset
+netsh int ip reset</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>IP fixo, DNS e DHCP</h2>
+        <span class="tag">Administrador</span>
+      </div>
+
+      <div class="commands">
+        <article class="command-card" data-keywords="ip fixo estático wifi netsh endereço mascara gateway">
+          <div class="command-head">
+            <h3>IP fixo no Wi-Fi</h3>
+            <p>Altere IP, máscara e gateway conforme a rede da escola.</p>
+          </div>
+          <div class="codebox">
+            <pre>netsh interface ip set address name="Wi-Fi" static 192.168.0.50 255.255.255.0 192.168.0.1</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="dns google wifi 8.8.8.8 8.8.4.4 netsh">
+          <div class="command-head">
+            <h3>DNS Google no Wi-Fi</h3>
+            <p>Define DNS principal e secundário na conexão Wi-Fi.</p>
+          </div>
+          <div class="codebox">
+            <pre>netsh interface ip set dns name="Wi-Fi" static 8.8.8.8
+netsh interface ip add dns name="Wi-Fi" 8.8.4.4 index=2</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="dhcp automatico wifi voltar ip dns automático netsh">
+          <div class="command-head">
+            <h3>Voltar Wi-Fi para automático</h3>
+            <p>Recebe IP e DNS automaticamente pelo roteador.</p>
+          </div>
+          <div class="codebox">
+            <pre>netsh interface ip set address name="Wi-Fi" dhcp
+netsh interface ip set dns name="Wi-Fi" dhcp</pre>
+            <div class="copy-row"><span class="small-label">CMD administrador</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="bat corrigir rede arquivo lote automático suporte">
+          <div class="command-head">
+            <h3>Arquivo .BAT para corrigir rede</h3>
+            <p>Salve como corrigir_rede.bat e execute como administrador.</p>
+          </div>
+          <div class="codebox">
+            <pre>@echo off
+title Correcao de Rede
+color 0A
+
+echo Limpando DNS...
+ipconfig /flushdns
+
+echo Liberando IP...
+ipconfig /release
+
+echo Renovando IP...
+ipconfig /renew
+
+echo Resetando Winsock...
+netsh winsock reset
+
+echo Resetando TCP/IP...
+netsh int ip reset
+
+echo.
+echo Processo finalizado. Reinicie o computador.
+pause</pre>
+            <div class="copy-row"><span class="small-label">Arquivo BAT</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="extras">
+      <div class="section-title">
+        <h2>Atalhos extras do Windows</h2>
+        <span class="tag">Executar</span>
+      </div>
+
+      <div class="commands">
+        <article class="command-card" data-keywords="conexões rede adaptadores wifi ethernet">
+          <div class="command-head">
+            <h3>Abrir conexões de rede</h3>
+            <p>Permite ativar/desativar adaptadores Wi-Fi e Ethernet.</p>
+          </div>
+          <div class="codebox">
+            <pre>ncpa.cpl</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="impressoras painel impressora fila">
+          <div class="command-head">
+            <h3>Abrir impressoras</h3>
+            <p>Abre painel de impressoras e dispositivos.</p>
+          </div>
+          <div class="codebox">
+            <pre>control printers</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="serviços windows spooler áudio rede">
+          <div class="command-head">
+            <h3>Abrir serviços</h3>
+            <p>Útil para spooler de impressão, áudio, rede e serviços do sistema.</p>
+          </div>
+          <div class="codebox">
+            <pre>services.msc</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="gerenciamento computador discos usuários eventos">
+          <div class="command-head">
+            <h3>Gerenciamento do computador</h3>
+            <p>Abre ferramentas administrativas em uma tela.</p>
+          </div>
+          <div class="codebox">
+            <pre>compmgmt.msc</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="gerenciador tarefas desempenho processos inicialização">
+          <div class="command-head">
+            <h3>Gerenciador de tarefas</h3>
+            <p>Ver processos, desempenho, inicialização e uso de memória/disco.</p>
+          </div>
+          <div class="codebox">
+            <pre>taskmgr</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="monitor recursos cpu memoria disco rede">
+          <div class="command-head">
+            <h3>Monitor de recursos</h3>
+            <p>Mostra uso detalhado de CPU, memória, disco e rede.</p>
+          </div>
+          <div class="codebox">
+            <pre>resmon</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="eventos logs erro sistema aplicativo windows">
+          <div class="command-head">
+            <h3>Visualizador de eventos</h3>
+            <p>Ver logs de erro do Windows, sistema e aplicativos.</p>
+          </div>
+          <div class="codebox">
+            <pre>eventvwr</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="limpeza disco temporarios armazenamento">
+          <div class="command-head">
+            <h3>Limpeza de disco</h3>
+            <p>Remove arquivos temporários e ajuda em computadores com pouco espaço.</p>
+          </div>
+          <div class="codebox">
+            <pre>cleanmgr</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="versão windows winver">
+          <div class="command-head">
+            <h3>Ver versão do Windows</h3>
+            <p>Mostra edição e versão instalada.</p>
+          </div>
+          <div class="codebox">
+            <pre>winver</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+
+        <article class="command-card" data-keywords="energia opções bateria plano">
+          <div class="command-head">
+            <h3>Opções de energia</h3>
+            <p>Ajuda em casos de bateria, suspensão e desempenho.</p>
+          </div>
+          <div class="codebox">
+            <pre>powercfg.cpl</pre>
+            <div class="copy-row"><span class="small-label">Executar/CMD</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Central PROATI • Rede, hardware, comandos CMD e atendimento escolar
+    </footer>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.command-card, .problem-card, .panel, .info-card');
+
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase() + ' ' + (card.dataset.keywords || '').toLowerCase();
+        card.classList.toggle('hide', term && !text.includes(term));
+      });
+    });
+
+    function copyCode(button) {
+      const code = button.closest('.codebox').querySelector('pre').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const old = button.innerText;
+        button.innerText = 'Copiado!';
+        setTimeout(() => button.innerText = old, 1300);
+      });
+    }
+
+    function copyAll() {
+      const allCodes = Array.from(document.querySelectorAll('pre'))
+        .map(pre => pre.innerText)
+        .join('\n\n-------------------------\n\n');
+
+      navigator.clipboard.writeText(allCodes).then(() => {
+        alert('Todos os comandos foram copiados!');
+      });
+    }
+
+    function gerarRegistro() {
+      const dados = {
+        proati: document.getElementById('proati').value || 'Não informado',
+        data: document.getElementById('data').value || 'Não informada',
+        local: document.getElementById('local').value || 'Não informado',
+        equipamento: document.getElementById('equipamento').value || 'Não informado',
+        patrimonio: document.getElementById('patrimonio').value || 'Não informado',
+        tipo: document.getElementById('tipo').value,
+        problema: document.getElementById('problema').value || 'Não informado',
+        solucao: document.getElementById('solucao').value || 'Não informada',
+        chamado: document.getElementById('chamado').value,
+        status: document.getElementById('status').value
+      };
+
+      const texto =
+`REGISTRO DE ATENDIMENTO PROATI
+
+PROATI responsável: ${dados.proati}
+Data: ${dados.data}
+Sala/local: ${dados.local}
+Equipamento: ${dados.equipamento}
+Patrimônio / Nº de série: ${dados.patrimonio}
+Tipo de problema: ${dados.tipo}
+
+Problema informado:
+${dados.problema}
+
+Solução aplicada:
+${dados.solucao}
+
+Precisa abrir chamado? ${dados.chamado}
+Status: ${dados.status}`;
+
+      document.getElementById('registroPreview').innerText = texto;
+    }
+
+    function copiarRegistro() {
+      const texto = document.getElementById('registroPreview').innerText;
+      navigator.clipboard.writeText(texto).then(() => alert('Registro copiado!'));
+    }
+
+    function limparFormulario() {
+      ['proati','data','local','equipamento','patrimonio','problema','solucao'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('tipo').selectedIndex = 0;
+      document.getElementById('chamado').selectedIndex = 0;
+      document.getElementById('status').selectedIndex = 0;
+      document.getElementById('registroPreview').innerText = 'Preencha o formulário e clique em “Gerar registro”.';
+    }
+
+    document.getElementById('data').valueAsDate = new Date();
+  </script>
+</body>
+</html>
